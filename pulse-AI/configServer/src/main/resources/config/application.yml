@@ -1,0 +1,5 @@
+# Shared configuration served by Config Server for all services
+# Do NOT hard-code ip-address: 127.0.0.1 here (it makes instances unreachable from other hosts)
+eureka:
+  instance:
+    prefer-ip-address: true

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/aiService/src/main/java/com/fitness/aiService/service/ActivityMessageListener.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/aiService/src/main/java/com/fitness/aiService/service/ActivityMessageListener.java" />
+              <option name="originalContent" value="package com.fitness.aiService.service;&#10;&#10;import com.fitness.aiService.model.Activity;&#10;import com.fitness.aiService.model.Recommendation;&#10;import com.fitness.aiService.repository.RecommendationRepository;&#10;import lombok.RequiredArgsConstructor;&#10;import lombok.extern.slf4j.Slf4j;&#10;import org.springframework.amqp.rabbit.annotation.RabbitListener;&#10;import org.springframework.stereotype.Service;&#10;&#10;@Service&#10;@Slf4j&#10;@RequiredArgsConstructor&#10;public class ActivityMessageListener {&#10;&#10;    private final ActivityAIService aiService;&#10;    private final RecommendationRepository recommendationRepository;&#10;&#10;    @RabbitListener(queues = &quot;activity.queue&quot;)&#10;    public void processActivity(Activity activity) {&#10;        log.info(&quot;Received activity for processing: {}&quot;, activity.getId());&#10;//        log.info(&quot;Generated Recommendation: {}&quot;, aiService.generateRecommendation(activity));&#10;        Recommendation recommendation = aiService.generateRecommendation(activity);&#10;        recommendationRepository.save(recommendation);&#10;    }&#10;}&#10;" />
+              <option name="updatedContent" value="package com.fitness.aiService.service;&#10;&#10;import com.fitness.aiService.model.Activity;&#10;import com.fitness.aiService.model.Recommendation;&#10;import com.fitness.aiService.repository.RecommendationRepository;&#10;import lombok.RequiredArgsConstructor;&#10;import lombok.extern.slf4j.Slf4j;&#10;import org.springframework.amqp.rabbit.annotation.RabbitListener;&#10;import org.springframework.stereotype.Service;&#10;&#10;@Service&#10;@Slf4j&#10;@RequiredArgsConstructor&#10;public class ActivityMessageListener {&#10;&#10;    private final ActivityAIService aiService;&#10;    private final RecommendationRepository recommendationRepository;&#10;&#10;    @RabbitListener(queues = &quot;activity.queue&quot;)&#10;    public void processActivity(Activity activity) {&#10;        log.info(&quot;Received activity for processing: {}&quot;, activity.getId());&#10;//        log.info(&quot;Generated Recommendation: {}&quot;, aiService.generateRecommendation(activity));&#10;        Recommendation recommendation = aiService.generateRecommendation(activity);&#10;        recommendationRepository.save(recommendation);&#10;    }&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
